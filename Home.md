@@ -2,6 +2,10 @@ Welcome to the Cenote-Taker2 wiki!
 
 With any suggestions to improve Cenote-Taker2 or if you believe you have verifiable viral contigs that the pipeline is not detecting, please email me at michael.tisza@gmail.com
 
+# Installation notes
+
+Hopefully, the instructions provided in the repo readme provide enough guidance on installing Cenote-Taker2 on your linux HPC or cloud. I always suggest saving a log file of the install to check for errors that you may not notice until trying to run Cenote-Taker2 later.
+
 # Running the provided test datasets
 
 There are two provided test datasets. One contains contigs from DNA viruses, the other contains contigs from RNA viruses.
@@ -39,3 +43,38 @@ Command that I ran:
 `python run_cenote-taker2.0.1.py --contigs testcontigs_RNA_ct2.fasta --run_title test_RNA_ct --template_file template_180508.sbt --prune_prophage False --mem 32 --cpu 32 --filter_out_plasmids False --enforce_start_codon False --handle_contigs_without_hallmark sketch_all --known_strains blast_knowns --blastn_db /fdb/blastdb/nt --virus_domain_db rna_virus`
 
 Note: this command cannot be copy/pasted into your terminal. You must specify the correct path to your Cenote-Taker2 directory and script and to your template file. Further the "--known_strains blast_knowns --blastn_db /fdb/blastdb/nt" arguments specify a locally kept GenBank nt BLAST database. You have to maintain a local copy of this database or perhaps a GenBank virus database to determine if any of your viruses are known viruses.
+
+# The virus discovery module
+
+## How does it work?
+For each provided contigs, ORFs are translated and compared to a Hidden Markov Model database of viral hallmark genes using hmmscan.
+### What's a Hidden Markov Model database?
+In this case, multiple sequence alignments of related amino acid sequences are prepared. Then a probabilistic model of the order and frequency of conserved amino acid residues is created using [hmmer](https://github.com/EddyRivasLab/hmmer) (i.e. a Hidden Markov Model). Many models go into a database.
+### What's a viral hallmark gene?
+I define this as a gene only found in some viruses but never in non-viral sequences. I also ONLY consider genes with known function. The classic example of this is a virus capsid gene.
+
+### Other discovery notes
+Plasmids and conjugative transposons can swap genes with viruses, most notably dsDNA phage. I've taken steps to identify these in the pipeline.
+
+
+# Use case suggestions
+
+## With Discovery
+Suppose you have some contigs from a metagenome, virome, or some other sample, and you want to know which contigs are viral and you want to annotate these contigs.
+
+### Sequences from samples enriched for viruses
+There are many methods for enriching for viral nucleic acid, most of which involve enriching physical viral particles. Checking your purity with [ViromeQC](https://github.com/SegataLab/viromeqc) or other bioinformatic tools could inform which discovery thresholds are trustworthy.
+
+Minimum hallmark genes for circular/ITR sequences (--circ_minimum_hallmark_genes):
+Circularity itself is a feature common to some viral families (but also to plasmids) that can clue you in to the nature of the element at hand (same goes for inverted terminal repeats, i.e. ITRs). Because some viruses are so divergent or independently derived from known viruses ([example](https://www.ncbi.nlm.nih.gov/pubmed/32014111)), analyzing all circular sequences in a virus enriched set can be fruitful. To do this, set "--circ_minimum_hallmark_genes 0". Inevitably, some "circles" without hallmark genes will be false positives, so be vigilant. Otherwise, set this to "--circ_minimum_hallmark_genes 1".
+
+Minimum hallmark genes for linear sequences (--lin_minimum_hallmark_genes):
+For enriched datasets, I'd set this at "--lin_minimum_hallmark_genes 1". Most viral contigs in your dataset will  represent incomplete genome fragments. Further, large DNA viruses have long "accessory regions" that don't contain any genes I'd consider to be "hallmarks". These accessory regions will be missed, unfortunately. However, even in samples that appear to be highly enriched for virus particles, there will be non-viral elements. The nature of these elements is yet-to-be-determined, but could include [PICIs](https://www.ncbi.nlm.nih.gov/pubmed/26958912).
+
+
+## Without Discovery
+Suppose you've used some other method to infer which of your contigs are viral. We can skip this step and just do annotation.
+
+### Note on detecting circularity
+
+### Note on segmented viruses
