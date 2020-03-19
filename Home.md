@@ -8,7 +8,7 @@ Hopefully, the instructions provided in the repo readme provide enough guidance 
 
 # Running the provided test datasets
 
-There are two provided test datasets. One contains contigs from DNA viruses, the other contains contigs from RNA viruses.
+There are two test datasets provided in the repo. One contains contigs from DNA viruses, the other contains contigs from RNA viruses.
 
 ## DNA virus test contigs: testcontigs_DNA_ct2.fasta
 This file contains five contigs. Here's what they are and what to expect from Cenote-Taker2:
@@ -62,6 +62,8 @@ For each provided contigs, ORFs are translated and compared to a Hidden Markov M
 In this case, multiple sequence alignments of related amino acid sequences are prepared. Then a probabilistic model of the order and frequency of conserved amino acid residues is created using [hmmer](https://github.com/EddyRivasLab/hmmer) (i.e. a Hidden Markov Model). Many models go into a database.
 ### What's a viral hallmark gene?
 I define this as a gene only found in some viruses but never in non-viral sequences. I also ONLY consider genes with known function. The classic example of this is a virus capsid gene.
+### Where did I get the hallmark gene sequences?
+I considered all available virus proteins from GenBank. I also considered protein sequences from a variety of assembled DNA viromes. Pairwise alignment of sequences was conducted using EFI-EST. Clusters of related sequences were clustered with the MCL add-on in Cytoscape. Clusters were extracted, multiple sequence alignments (MSAs) were prepared with MAFFT. MSAs were used as queries for HHsearch. Best hits with probability > 85% were used to name HMMs, which were then prepared with hmmer. HMMs identified as viral replication, packaging or virion proteins were kept. HMMs were tested for specificity to to viral proteins by querying known NON-VIRAL proteins with a permissive E value. HMMs with hits to non-viral proteins were removed. HMMs with coil-coil and Ig-like domains were also removed as these can generate non-specific hits. Some viral HMMs from CDD and Pfam were also used.
 
 ### Other discovery notes
 Plasmids and conjugative transposons can swap genes with viruses, most notably dsDNA phage. I've taken steps to identify these in the pipeline.
@@ -71,6 +73,20 @@ Plasmids and conjugative transposons can swap genes with viruses, most notably d
 
 ## With Discovery
 Suppose you have some contigs from a metagenome, virome, or some other sample, and you want to know which contigs are viral and you want to annotate these contigs.
+
+For contigs from DNA sequencing use "--virus_domain_db standard"
+
+For contigs from RNA sequencing use "--virus_domain_db rna_virus"
+
+for contigs from mixed DNA and RNA sequencing use "--virus_domain_db standard"  
+
+Note: the 'standard' database contains some RdRp and RNA capsid gene HMMs but not all due to some non-specificity of these models (to retroelements). Therefore 'rna_virus' database is somewhat more sensitive for RNA viruses. It is also useful in that it will not report DNA virus hallmark gene transcripts that may have been sequenced. for mixed sequences, a user could do a run with the 'standard' database and then take the "nonviral" contigs and do a run with the 'rna_virus' database to be sure they've picked out all RNA virus contigs.
+
+### Minimum length considerations
+
+This is really up to the user. Typically, assemblers generate lots of small contigs and few long contigs. Changing minimum consideration from 5000 nt to 1000 nt may increase the total amount of sequence to be analyzed by several fold. Changing '--minimum_length_linear' has the greatest effect as most sequences are not circular. Therefore, the decision is really just one of how many resources do you have to throw at the dataset, how long are you willing to wait, and how important are small contigs to you?
+
+Hard limits are 1000 nt for detection of circularity and 4000nt for detection of ITRs. Smaller contigs will still be considered as 'linear' contigs if you have lower minimum settings for '--minimum_length_linear'.
 
 ### Sequences from samples enriched for viruses
 There are many methods for enriching for viral nucleic acid, most of which involve enriching physical viral particles. Checking your purity with [ViromeQC](https://github.com/SegataLab/viromeqc) or other bioinformatic tools could inform which discovery thresholds are trustworthy.
@@ -83,19 +99,35 @@ Minimum hallmark genes for linear sequences (--lin_minimum_hallmark_genes):
 
 For enriched datasets, I'd set this at "--lin_minimum_hallmark_genes 1". Most viral contigs in your dataset will  represent incomplete genome fragments. Further, large DNA viruses have long "accessory regions" that don't contain any genes I'd consider to be "hallmarks". These accessory regions will be missed, unfortunately. However, even in samples that appear to be highly enriched for virus particles, there will be non-viral elements. The nature of these elements is yet-to-be-determined, but could include [PICIs](https://www.ncbi.nlm.nih.gov/pubmed/26958912).
 
-For contigs from DNA sequencing use "--virus_domain_db standard"
 
-For contigs from RNA sequencing use "--virus_domain_db rna_virus"
 
-for contigs from mixed DNA and RNA sequencing use "--virus_domain_db standard"  
+### Sequences from unenriched (WGS) samples
 
-Note: the 'standard' database contains some RdRp and RNA capsid gene HMMs but not all due to some non-specificity of these models (to retroelements). Therefore 'rna_virus' database is somewhat more sensitive for RNA viruses. It is also useful in that it will not report DNA virus hallmark gene transcripts that may have been sequenced. for mixed sequences, one could do a run with the 'standard' database and then take the "nonviral" contigs and do a run with the 'rna_virus' database to be sure they've picked out everything.
+Such datasets have a lot more 'noise' than 'signal', and using a little more caution might be beneficial. 
+First of all, I would always use '--prune_prophage True' with these samples. My experience suggests that at least half of viral contigs from unenriched WGS datasets are flanked by chromosomal sequences on at least one side. 
+If your data contain linear large eukaryotic DNA viruses and you've elected to prune prophages, these sequences may have gotten chopped or pruned. Check the .pdf generated by the pruning script. You can rerun these specific contigs with '--prune_prophage False' to recover the entire contig.
 
+Minimum hallmark genes for circular/ITR sequences (--circ_minimum_hallmark_genes):
+
+I'd suggest using '--circ_minimum_hallmark_genes 1'
+
+Minimum hallmark genes for linear sequences (--lin_minimum_hallmark_genes):
+
+I'd suggest using '--lin_minimum_hallmark_genes 2', but 1 could be used.
 
 
 ## Without Discovery
-Suppose you've used some other method to infer which of your contigs are viral. We can skip this step and just do annotation.
+Suppose you've used some other method to infer which of your contigs are viral. We can skip this step and just do annotation. Arguments to use:
+
+'--circ_minimum_hallmark_genes 0 --lin_minimum_hallmark_genes 0 --minimum_length_linear 1'  
+Note: other arguments are up to the user, but each should be considered.
+
 
 ### Note on detecting circularity
 
+Detection of circularity in contigs assembled from Illumina data relies on the fact that most assemblers (e.g. SPAdes, MEGAhit, IDBA_UD) will append direct terminal repeat sequences (equal in length to the largest k-mer used in assembly) to the ends of a contig. Some assemblers will not do this (e.g. CLC Bio), and circularity cannot be determined. Bear in mind that circularity cannot be distinguished from presence of direct repeats on a linear DNA molecule if the repeat sequences is greater in length than the largest k-mer used.
+
+
 ### Note on segmented viruses
+
+Cenote-Taker2 does not try to bin separate segments of segmented viruses. I understand people might look for contigs with identical terminal sequences to group segments. I don't know how to prepare GenBank files for this type of sequence.
