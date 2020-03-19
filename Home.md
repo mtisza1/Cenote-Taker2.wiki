@@ -59,7 +59,7 @@ Note: this command cannot be copy/pasted into your terminal. You must specify th
 ## How does it work?
 For each provided contigs, ORFs are translated and compared to a Hidden Markov Model database of viral hallmark genes using hmmscan.
 ### What's a Hidden Markov Model database?
-In this case, multiple sequence alignments of related amino acid sequences are prepared. Then a probabilistic model of the order and frequency of conserved amino acid residues is created using [hmmer](https://github.com/EddyRivasLab/hmmer) (i.e. a Hidden Markov Model). Many models go into a database.
+In this case, multiple sequence alignments of related amino acid sequences are prepared. Then a probabilistic model of the position and likelihood of conserved amino acid residues is created using [hmmer](https://github.com/EddyRivasLab/hmmer) (i.e. a Hidden Markov Model). Many models go into a database.
 ### What's a viral hallmark gene?
 I define this as a gene only found in some viruses but never in non-viral sequences. I also ONLY consider genes with known function. The classic example of this is a virus capsid gene.
 ### Where did I get the hallmark gene sequences?
