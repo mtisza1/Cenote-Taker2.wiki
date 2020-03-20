@@ -127,6 +127,8 @@ Note: other arguments are up to the user, but each should be considered.
 
 Detection of circularity in contigs assembled from Illumina data relies on the fact that most assemblers (e.g. SPAdes, MEGAhit, IDBA_UD) will append direct terminal repeat sequences (equal in length to the largest k-mer used in assembly) to the ends of a contig. Some assemblers will not do this (e.g. CLC Bio), and circularity cannot be determined. Bear in mind that circularity cannot be distinguished from presence of direct repeats on a linear DNA molecule if the repeat sequences is greater in length than the largest k-mer used.
 
+SPAdes with "Vanilla" settings will occasionally concatenate two ssDNA viral genomes that share a highly conserved hairpin region. Using the '--meta' and '--plasmid' SPAdes options seem to eliminate this problem. 
+
 
 ### Note on segmented viruses
 
@@ -135,7 +137,7 @@ Cenote-Taker2 does not try to bin separate segments of segmented viruses. I unde
 CHANGE LOG - March 19, 2020
 
 Created 'patch1_2.0.1' branch, made changes, then merged back to master
-Fixed path to BLASTN database. Improved BLASTN results reporting in .gbf as well as table output. Even close matches to entry in BLASTN database will be annotate with same modules as divergent contigs.
+Fixed path to BLASTN database. Improved BLASTN results reporting in .gbf as well as table output. Even close matches to entry in BLASTN database will be annotated with same modules as divergent contigs.
 Fixed a bug where contigs with all ORFs being annotated with custom viral HMMs were misformatted.
 Fixed some minor things with taxonomy calls. This includes attempts to identify conjugative transposons that have similar replication modules to dsDNA phage. If no virion/packaging genes are present but at least one conjugative transposon-associated gene is present, contig is labeled as conjugative transposon.
 Added a wiki with some but not all relvant info on pipeline.
