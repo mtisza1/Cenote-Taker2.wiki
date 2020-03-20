@@ -133,6 +133,7 @@ Detection of circularity in contigs assembled from Illumina data relies on the f
 Cenote-Taker2 does not try to bin separate segments of segmented viruses. I understand people might look for contigs with identical terminal sequences to group segments. I don't know how to prepare GenBank files for this type of sequence.
 # Change log
 CHANGE LOG - March 19, 2020
+
 Created 'patch1_2.0.1' branch, made changes, then merged back to master
 Fixed path to BLASTN database. Improved BLASTN results reporting in .gbf as well as table output. Even close matches to entry in BLASTN database will be annotate with same modules as divergent contigs.
 Fixed a bug where contigs with all ORFs being annotated with custom viral HMMs were misformatted.
