@@ -140,3 +140,4 @@ Fixed a bug where contigs with all ORFs being annotated with custom viral HMMs w
 Fixed some minor things with taxonomy calls. This includes attempts to identify conjugative transposons that have similar replication modules to dsDNA phage. If no virion/packaging genes are present but at least one conjugative transposon-associated gene is present, contig is labeled as conjugative transposon.
 Added a wiki with some but not all relvant info on pipeline.
 Reformatted README with new schematic and updated info.
+Added DNA test contigs and RNA test contigs.
