@@ -119,7 +119,7 @@ I'd suggest using '--lin_minimum_hallmark_genes 2', but 1 could be used.
 ## Without Discovery
 Suppose you've used some other method to infer which of your contigs are viral. We can skip this step and just do annotation. Arguments to use:
 
-'--circ_minimum_hallmark_genes 0 --lin_minimum_hallmark_genes 0 --minimum_length_linear 1'  
+'--circ_minimum_hallmark_genes 0 --lin_minimum_hallmark_genes 0 --minimum_length_linear 1 --prune_prophage False'  
 Note: other arguments are up to the user, but each should be considered.
 
 
