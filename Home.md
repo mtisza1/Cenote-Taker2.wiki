@@ -78,9 +78,11 @@ For contigs from DNA sequencing use "--virus_domain_db standard"
 
 For contigs from RNA sequencing use "--virus_domain_db rna_virus"
 
-for contigs from mixed DNA and RNA sequencing use "--virus_domain_db standard"  
+for contigs from mixed DNA and RNA sequencing use "--virus_domain_db standard" then a run with "--virus_domain_db rna_virus" ***
 
-Note: the 'standard' database contains some RdRp and RNA capsid gene HMMs but not all due to some non-specificity of these models (to retroelements). Therefore 'rna_virus' database is somewhat more sensitive for RNA viruses. It is also useful in that it will not report DNA virus hallmark gene transcripts that may have been sequenced. for mixed sequences, a user could do a run with the 'standard' database and then take the "nonviral" contigs and do a run with the 'rna_virus' database to be sure they've picked out all RNA virus contigs.
+*** For mixed sequences, a user SHOULD do a run with the 'standard' database and then take the "nonviral"  contigs in other_contigs/ and do a run with the 'rna_virus' database to be sure they've picked out all RNA virus contigs.
+
+Note: the 'standard' database contains some RdRp and RNA capsid gene HMMs but not all due to some non-specificity of these models (to retroelements). Therefore 'rna_virus' database is somewhat more sensitive for RNA viruses. It is also useful in that it will not report DNA virus hallmark gene transcripts that may have been sequenced. 
 
 ### Minimum length considerations
 
