@@ -144,6 +144,8 @@ Unofficially, I've tested the prophage pruning module on most of the caudoviruse
 
 Error can occur the other way as well, when flanking chromosomal regions don't get fully trimmed. I've seen this occasionally when the virus is integrated adjacent to 'hypothetical' genes or genes that are common in both chromosomal and viral sequences (e.g. some topoisomerases). Ideas on 'rules' I could implement to improve the accuracy of the prophage pruning are most welcome. For example, I'm unaware of how I could accurately identify 'Att' sites. Relatedly, integrase genes are often found near one extreme of an integrated virus's genome. However, there are sometimes genes between the integrase and the integration site, so a hard-and-fast rule seems inappropriate.
 
+## Notes on virus taxonomy
+Virus taxonomy is extremely challenging, particularly for divergent viruses. Cenote-Taker2 looks at annotations to find the "best" gene to make a taxonomy call (e.g. RdRp for RNA viruses, terminase or portal for tailed phage). The amino acid sequence of said gene is compared to a database of amino acids from taxonomically defined viruses (mostly RefSeq). This is mostly correct, but finer resolution can be obtained using other, lower throughput methods. [VContact2](https://bitbucket.org/MAVERICLab/vcontact2/src/master/) is typically insightful for bacteriophage (this tool is also available with GUI on CyVerse). 
 
 # Change log
 CHANGE LOG - March 19, 2020
