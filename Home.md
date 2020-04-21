@@ -155,3 +155,15 @@ Fixed some minor things with taxonomy calls. This includes attempts to identify 
 Added a wiki with some but not all relvant info on pipeline.
 Reformatted README with new schematic and updated info.
 Added DNA test contigs and RNA test contigs.
+
+CHANGE LOG - April 21, 2020
+
+Created 'patch4_2.0.1' branch, made changes, then merged back to master.
+Fixed formatting bug that cut off certain RPSBLAST result descriptions.
+Modified all RPSBLAST searches to '-seg yes' which filters out low-complexity hits
+Added ~600 pVOG HMMs from [here](http://dmk-brain.ecn.uiowa.edu/pVOGs/), mostly to bolster viral hallmarks of bacteriophage.
+Added [Quenyavirus](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6966834/) RDRP model to rna_virus HMM database and some manually-trimmed helicase domains from small DNA viruses.
+Added the ORF calling info (PHANOTATE or Prodigal) to the summary .tsv file.
+
+
+
