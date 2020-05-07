@@ -167,5 +167,7 @@ Added ~600 pVOG HMMs from [here](http://dmk-brain.ecn.uiowa.edu/pVOGs/), mostly 
 Added [Quenyavirus](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6966834/) RDRP model to rna_virus HMM database and some manually-trimmed helicase domains from small DNA viruses.
 Added the ORF calling info (PHANOTATE or Prodigal) to the summary .tsv file.
 
+CHANGE LOG - May 7, 2020
 
+Made minor adjustments to the prophage pruning module to allow pruning annotation of up to 99 prophage from a single parent contig. Added coordinates to pruned prophage .fasta header corresponding with parent contig.
 
