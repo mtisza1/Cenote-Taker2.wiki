@@ -76,11 +76,10 @@ Suppose you have some contigs from a metagenome, virome, or some other sample, a
 
 For contigs from DNA sequencing use "--virus_domain_db standard"
 
-For contigs from RNA virome sequencing use "--virus_domain_db rna_virus"
+For contigs from RNA virome sequencing (assuming you only want the RNA viruses) use "--virus_domain_db rna_virus"
 
-for contigs from mixed DNA and RNA sequencing (or transcriptome) use "--virus_domain_db standard" then retrieve remaining (without hallmarks in standard db) contigs from 'other_contigs' directory of the standard run, and do a run with "--virus_domain_db rna_virus" ***
+for contigs from mixed DNA and RNA sequencing (or transcriptome) use "--virus_domain_db standard" as this database contains all models from DNA and RNA datasets
 
-Note: the 'standard' database contains some RdRp and RNA capsid gene HMMs but not all due to some non-specificity of these models (to retroelements). Therefore 'rna_virus' database is somewhat more sensitive for RNA viruses. It is also useful in that it will not report DNA virus hallmark gene transcripts that may have been sequenced. 
 
 ### Speed considerations
 
@@ -175,3 +174,8 @@ CHANGE LOG - May 7, 2020
 
 Made minor adjustments to the prophage pruning module to allow pruning annotation of up to 99 prophage from a single parent contig. Added coordinates to pruned prophage .fasta header corresponding with parent contig.
 
+CHANGE LOG - September 15, 2020
+
+Made fairly major edits of the virus hallmark gene HMM database. One change was that models that contained a polyprotein or fusion protein were trimmed down to only contain the hallmark gene domain (e.g. models with major capsid protein fused with capsid maturation protease were trimmed to only have the major capsid protein domain). This effected many RNA virus models and some dsDNA models. Also, genes from GenBank identified by VirFam as phage virion genes but missed by the old Cenote-Taker2 HMMs were identified (Thanks, Igor Tolstoy), and used to generate new HMMs. A small number of models were removed due to non-specific hits.
+
+Also, RPS-BLAST was parallelized more efficiently in the module for linear virus contig annotation.
