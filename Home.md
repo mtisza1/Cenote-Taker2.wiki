@@ -179,3 +179,9 @@ CHANGE LOG - September 15, 2020
 Made fairly major edits of the virus hallmark gene HMM database. One change was that models that contained a polyprotein or fusion protein were trimmed down to only contain the hallmark gene domain (e.g. models with major capsid protein fused with capsid maturation protease were trimmed to only have the major capsid protein domain). This effected many RNA virus models and some dsDNA models. Also, genes from GenBank identified by VirFam as phage virion genes but missed by the old Cenote-Taker2 HMMs were identified (Thanks, Igor Tolstoy), and used to generate new HMMs. A small number of models were removed due to non-specific hits.
 
 Also, RPS-BLAST was parallelized more efficiently in the module for linear virus contig annotation.
+
+CHANGE LOG - October 2, 2020
+
+An option "virion" for the "--hhsuite_tool" argument was added. With this option, only hallmark genes encoding virion structural (e.g. capsid) genes, packaging genes, and virion maturation genes will be used in the hallmark count (in regards to "--lin_minimum_hallmark_genes" and "--circ_minimum_hallmark_genes").
+A bug where Cenote-Taker wasn't finding read coverage information for linear contigs was fixed.
+Several changes were made that don't effect the output of the program, but the fixes prevent "ugly" bash errors from being spit out to the terminal.
