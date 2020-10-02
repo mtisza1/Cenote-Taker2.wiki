@@ -185,3 +185,4 @@ CHANGE LOG - October 2, 2020
 An option "virion" for the "--hhsuite_tool" argument was added. With this option, only hallmark genes encoding virion structural (e.g. capsid) genes, packaging genes, and virion maturation genes will be used in the hallmark count (in regards to "--lin_minimum_hallmark_genes" and "--circ_minimum_hallmark_genes").
 A bug where Cenote-Taker wasn't finding read coverage information for linear contigs was fixed.
 Several changes were made that don't effect the output of the program, but the fixes prevent "ugly" bash errors from being spit out to the terminal.
+Edits tested on 'Patch7_2.0.1' branch.
