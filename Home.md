@@ -54,6 +54,10 @@ python run_cenote-taker2.0.1.py --contigs testcontigs_RNA_ct2.fasta --run_title 
 
 Note: this command cannot be copy/pasted into your terminal. You must specify the correct path to your Cenote-Taker2 directory and script and to your template file. Further the "--known_strains blast_knowns --blastn_db /fdb/blastdb/nt" arguments specify a locally kept GenBank nt BLAST database. You have to maintain a local copy of this database or perhaps a GenBank virus database to determine if any of your viruses are known viruses.
 
+# Visualizing genome maps
+
+The .gbf files produced by successful runs can be opened with any genome/plasmid viewer. Free softwares include Ugene and SnapGene Viewer. Paid softwares include Geneious, MacVector, and SnapGene. Others probably exist. Note that changes to .gbf files will not be reflected on the .sqn files that are submittable to GenBank.
+
 # The virus discovery module
 
 ## How does it work?
