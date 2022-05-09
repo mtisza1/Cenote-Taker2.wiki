@@ -74,6 +74,18 @@ Note: this command cannot be copy/pasted into your terminal. You must specify th
 
 The .gbf files produced by successful runs can be opened with any genome/plasmid viewer. Free softwares include Ugene and SnapGene Viewer. Paid softwares include Geneious, MacVector, and SnapGene. Others probably exist. Note that changes to .gbf files will not be reflected on the .sqn files that are submittable to GenBank.
 
+# Pruning prophages
+
+`-p True` trims down input contigs that contain phage genomes to remove non-phage bacterial chromosomes
+
+***Original contig:***
+
+^^^^BACTERIAL CHROM^^^^^`\/\/\/\/\/\/PHAGE GENOME\/\/\/\/\/\/\`^^^^BACTERIAL CHROM^^^^^
+
+***"Pruned" sequence after pruning module:***
+
+`\/\/\/\/\/\/PHAGE GENOME\/\/\/\/\/\/\`
+
 # The virus discovery module
 
 ## How does it work?
