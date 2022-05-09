@@ -173,6 +173,9 @@ I'm aware that ICTV has updated and changed phage taxonomy significantly and NCB
 
 
 # Change log
+
+See this repo's release notes for more recent updates.
+
 CHANGE LOG - March 19, 2020
 
 Created 'patch1_2.0.1' branch, made changes, then merged back to master
