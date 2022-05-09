@@ -8,11 +8,11 @@ Hopefully, the instructions provided in the repo readme provide enough guidance 
 
 # Running the provided test datasets
 
-There are two test datasets provided in the repo. One contains contigs from DNA viruses, the other contains contigs from RNA viruses.
+There are two test datasets provided in the repo. One contains contigs from DNA viruses, the other contains contigs from RNA viruses. Info below was generated from `Cenote-Taker 2 v2.1.5`
 
 ## DNA virus test contigs: testcontigs_DNA_ct2.fasta
 This file contains five contigs. Here's what they are and what to expect from Cenote-Taker 2:
-testcontig1 = a circular sequence of a novel microvirus quite divergent from current GenBank entries. Should find genome map in the main sequin_and_genome_maps/
+testcontig1 = a circular sequence of a novel microvirus-like sequence quite divergent from current GenBank entries. Should find genome map in the main sequin_and_genome_maps/
 
 testcontig2 = a circular sequence of a known circovirus (porcine circovirus 1). Should find genome map in the main sequin_and_genome_maps/
 
@@ -35,12 +35,22 @@ python run_cenote-taker2.py -c testcontigs_DNA_ct2.fasta -r test_DNA_ct -p True 
 
 Note: this command cannot be copy/pasted into your terminal. You must specify the correct path to your Cenote-Taker 2 directory and script.
 
+Output "CONTIG_SUMMARY.tsv" file:
+```
+ORIGINAL_NAME	CENOTE_NAME	ORGANISM_NAME	END_FEATURE	LENGTH	ORF_CALLER	NUM_HALLMARKS	HALLMARK_NAMES	BLASTN_INFO
+testcontig1	test_DNA_ct1	Petitvirales  sp. ctNWH1	DTR	6097	Prodigal	1	Varsani_microviridae_cluster.14/PFAM:PF02305.16-Major-capsid-protein	BLASTN not conducted
+testcontig2	test_DNA_ct2	Circovirus  sp. ctsq52	DTR	1760	Prodigal	1	circoviridae_cluster.1/PFAM:PF02443.14-capsid-protein	BLASTN not conducted
+testcontig3	test_DNA_ct3_vs01	Phycodnaviridae  sp. ctSNK3_01	None	9783	Prodigal	1	phycodna_cluster.4/PDB:5TIP_B-Major-capsid-protein	BLASTN not conducted
+testcontig4	test_DNA_ct4_vs01	crAss-like phage  sp. ctyu04_01	None	18176	PHANOTATE	3	crass_cluster.2/PFAM:PF16510.4-portal-protein|crass_cluster.3/PDB:3EZK_B-Terminase-large-subunit|crass_cluster.1/PFAM:PF17236.1-Major-Capsid-Protein	BLASTN not conducted
+
+```
+
 ## RNA virus test contigs: testcontigs_RNA_ct2.fasta
 This file contains two contigs. Here's what they are and what to expect from Cenote-Taker 2:
 
 testcontig6 = a linear sequence from a known human astrovirus. Should find genome map in the main sequin_and_genome_maps/
 
-testcontig7 = a linear sequence from a novel levivirus. Should find genome map in the main sequin_and_genome_maps/
+testcontig7 = a linear sequence from a novel levivirus-like sequence. Should find genome map in the main sequin_and_genome_maps/
 
 What the output genome maps should look like:
 
@@ -50,6 +60,12 @@ Command that I ran:
 
 ```
 python run_cenote-taker2.py -c testcontigs_RNA_ct2.fasta -r test_RNA_ct -p True -m 32 -t 32 -db rna_virus
+```
+Output "CONTIG_SUMMARY.tsv" file:
+```
+ORIGINAL_NAME	CENOTE_NAME	ORGANISM_NAME	END_FEATURE	LENGTH	ORF_CALLER	NUM_HALLMARKS	HALLMARK_NAMES	BLASTN_INFO
+testcontig7	test_RNA_ct2_vs01	Norzivirales  sp. ctFyT2_01	None	3422	PHANOTATE	1	levi_cluster.2/PFAM:PF03431.12-RDRP	BLASTN not conducted
+testcontig6	test_RNA_ct1_vs01	Mamastrovirus  sp. ctevq1_01	None	6415	Prodigal	2	astro_cluster.1/PDB:5I61_A-RDRP|astro_cluster.2/PFAM:PF03115.13-capsid	BLASTN not conducted
 ```
 
 Note: this command cannot be copy/pasted into your terminal. You must specify the correct path to your Cenote-Taker 2 directory and script.
@@ -141,6 +157,20 @@ Error can occur the other way as well, when flanking chromosomal regions don't g
 
 ## Notes on virus taxonomy
 Virus taxonomy is extremely challenging, particularly for divergent viruses. Cenote-Taker 2 looks at annotations to find the "best" gene to make a taxonomy call (e.g. RdRp for RNA viruses, terminase or portal for tailed phage). The amino acid sequence of said gene is compared to a database of amino acids from taxonomically defined viruses (mostly RefSeq). This is mostly correct, but finer resolution can be obtained using other, lower throughput methods. [VContact2](https://bitbucket.org/MAVERICLab/vcontact2/src/master/) is typically insightful for bacteriophage (this tool is also available with GUI on CyVerse). 
+
+Standard AA sequence approach thresholds:
+
+| Hallmark AAI to Reference  | Taxonomic granularity from CT2 |
+| ------------- | ------------- |
+| >90%  | Genus, e.g. "Ilzatvirus"  |
+| >40%  | Family, e.g. "Siphoviridae"  |
+| >25%  | Order, e.g. "Caudovirales"  |
+| =<25%  | Generic name, e.g. "phage"  |
+
+With BLASTN module, each contig in its entirety will be aligned to the reference database, and if a contig aligns to a reference genome with at least 95% ANI and 85% AF (alignment fraction), the contig will be considered to belong the same species as the reference.
+
+I'm aware that ICTV has updated and changed phage taxonomy significantly and NCBI has not yet followed their lead. Unfortunately, I am unaware of how I could use ICTV data for taxonomy calls.
+
 
 # Change log
 CHANGE LOG - March 19, 2020
